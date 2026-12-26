@@ -18,6 +18,14 @@ jobs:
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - name: Prove
         run: flutter test
+      - name: Immagini delle schermate
+        continue-on-error: true
+        run: |
+          cp tool/schermate/schermate_test.dart test/schermate_test.dart
+          flutter test --update-goldens test/schermate_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: Schermate, path: test/immagini, if-no-files-found: ignore }
       # Con il segreto FIRMA_B64 ogni APK ha la stessa firma e si installa sopra il precedente (vedi LEGGIMI.md)
       - name: Firma
         env: { FIRMA_B64: '${{ secrets.FIRMA_B64 }}' }

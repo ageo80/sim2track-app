@@ -95,7 +95,7 @@ public class MainActivity extends FlutterActivity {
                 });
                 break;
             }
-            case "disconnect": run(aimThread, result, () -> { release(); return true; }); break;
+            case "disconnect": run(aimThread, result, () -> { releaseWifi(); return true; }); break;
             case "cancel": { cancelled = true; AimClient c = aim; if (c != null) c.close(); result.success(true); break; }
             case "http": {
                 String method = call.argument("method"), url = call.argument("url"), body = call.argument("body"), file = call.argument("file");
@@ -149,17 +149,17 @@ public class MainActivity extends FlutterActivity {
     // ------------------------------------------------------------------ Wi-Fi del MyChron
 
     private Object connect(String ssid, String bssid, boolean current) throws Exception {
-        release();
+        releaseWifi();
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         Network net = current ? currentAim(cm) : request(cm, ssid, bssid);
-        if (cancelled) { release(); throw new IOException("Annullato"); }
+        if (cancelled) { releaseWifi(); throw new IOException("Annullato"); }
         try {
             aim = new AimClient(new AimClient.Net() {
                 @Override public Socket tcp() throws IOException { return net.getSocketFactory().createSocket(); }
                 @Override public DatagramSocket udp() throws IOException { DatagramSocket u = new DatagramSocket(); net.bindSocket(u); return u; }
             }, AIM_HOST, 2000, 36002);
         } catch (IOException e) {
-            release(); throw new IOException("Il MyChron non risponde: tienilo acceso e chiudi Race Studio sugli altri dispositivi");
+            releaseWifi(); throw new IOException("Il MyChron non risponde: tienilo acceso e chiudi Race Studio sugli altri dispositivi");
         }
         try {
             List<Map<String, Object>> o = new ArrayList<>();
@@ -169,7 +169,7 @@ public class MainActivity extends FlutterActivity {
                 o.add(m);
             }
             return o;
-        } catch (IOException e) { release(); throw new IOException("Elenco dei turni interrotto: avvicina il telefono al kart e riprova"); }
+        } catch (IOException e) { releaseWifi(); throw new IOException("Elenco dei turni interrotto: avvicina il telefono al kart e riprova"); }
     }
 
     private Network request(ConnectivityManager cm, String ssid, String bssid) throws Exception {
@@ -189,7 +189,7 @@ public class MainActivity extends FlutterActivity {
         wifiHold = cb;
         cm.requestNetwork(q, cb, main, 60000);          // comprende il tempo per confermare la finestra di Android
         for (int i = 0; i < 130 && !cancelled; i++) if (done.await(500, TimeUnit.MILLISECONDS)) break;
-        if (got[0] == null) { release(); throw new IOException("MyChron non trovato: accendilo, attiva il suo Wi-Fi e avvicinati"); }
+        if (got[0] == null) { releaseWifi(); throw new IOException("MyChron non trovato: accendilo, attiva il suo Wi-Fi e avvicinati"); }
         return got[0];
     }
 
@@ -207,7 +207,7 @@ public class MainActivity extends FlutterActivity {
         throw new IOException("Il telefono non è collegato al Wi-Fi di un MyChron");
     }
 
-    private void release() {
+    private void releaseWifi() {
         AimClient c = aim; aim = null;
         if (c != null) c.close();
         ConnectivityManager.NetworkCallback h = wifiHold; wifiHold = null;
@@ -285,7 +285,7 @@ public class MainActivity extends FlutterActivity {
 
     @Override
     protected void onDestroy() {
-        cancelled = true; release(); aimThread.shutdown(); webThread.shutdown();
+        cancelled = true; releaseWifi(); aimThread.shutdown(); webThread.shutdown();
         super.onDestroy();
     }
 }
