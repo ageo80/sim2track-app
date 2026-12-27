@@ -16,6 +16,11 @@ enum SyncMode {
   final String label;
 }
 
+const appVersion = '1.1.0';
+
+/// Fasi dello scarico, nell'ordine in cui avvengono.
+enum JobPhase { connect, choose, download, upload, analyze }
+
 late AppState app;
 
 /// Stato dell'app: impostazioni, kart, coda degli invii e operazione in corso.
@@ -39,7 +44,9 @@ class AppState extends ChangeNotifier {
   // operazione in corso
   bool busy = false;
   String busyKart = '', message = '';
-  double? down, up;
+  JobPhase phase = JobPhase.connect;
+  int done = 0, total = 0; // byte della fase in corso
+  String newVersion = '', newUrl = ''; // versione più recente pubblicata sul portale
   bool _cancel = false;
 
   /// Chiede quali turni scaricare. La imposta la schermata Box.
@@ -61,7 +68,28 @@ class AppState extends ChangeNotifier {
     queue.removeWhere((q) => !File(q.path).existsSync());
     loaded = true;
     notifyListeners();
-    if (signedIn && queue.any((q) => !q.blocked)) unawaited(flushQueue());
+    if (!signedIn) return;
+    if (queue.any((q) => !q.blocked)) unawaited(flushQueue());
+    try {
+      _checkVersion((await api('a=me'))['app']);
+      notifyListeners();
+    } on AppError { /* senza rete si controlla la prossima volta */ }
+  }
+
+  void _checkVersion(Object? a) {
+    if (a is! Map) return;
+    final v = a['version'], u = a['url'];
+    if (v is String && u is String && newer(v, appVersion)) { newVersion = v; newUrl = u; }
+  }
+
+  static bool newer(String a, String b) {
+    List<int> n(String s) => [for (final x in s.split('.')) int.tryParse(x) ?? 0];
+    final x = n(a), y = n(b);
+    for (var i = 0; i < 3; i++) {
+      final p = i < x.length ? x[i] : 0, q = i < y.length ? y[i] : 0;
+      if (p != q) return p > q;
+    }
+    return false;
   }
 
   List<T> _list<T>(Object? v, T Function(Map<String, dynamic>) f) => v is List ? [for (final e in v) f(Map<String, dynamic>.from(e as Map))] : [];
@@ -128,6 +156,7 @@ class AppState extends ChangeNotifier {
     if (other) karts.removeWhere((k) => !pilots.any((p) => p.id == k.pilotId));
     if (karts.isEmpty) karts = [for (final (i, p) in pilots.indexed) Kart(id: 'k${p.id}', number: i + 1, pilotId: p.id, pilotName: p.name)];
     for (final q in queue) { q.blocked = false; }
+    _checkVersion(j['app']);
     await save();
   }
 
@@ -148,10 +177,13 @@ class AppState extends ChangeNotifier {
   // ---------------------------------------------------------------- scarico e invio
 
   void _onProgress(String kind, int done, int total) {
-    final v = total > 0 ? done / total : 0.0;
-    if (kind == 'down') { down = v; } else { up = v; }
+    this.done = done; this.total = total;
+    // finito l'invio il portale legge il file e calcola curve e tempi: può durare diversi secondi
+    if (kind == 'up' && total > 0 && done >= total) { phase = JobPhase.analyze; message = message.replaceFirst('invio al portale', 'il portale analizza il turno'); }
     notifyListeners();
   }
+
+  void _enter(JobPhase p) { phase = p; done = total = 0; }
 
   void _say(String m) { message = m; notifyListeners(); }
 
@@ -165,7 +197,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> _job(Future<void> Function() body) async {
     if (busy) return;
-    busy = true; _cancel = false; down = up = null;
+    busy = true; _cancel = false; _enter(JobPhase.connect);
     notifyListeners();
     try {
       await native.keepScreen(true);
@@ -186,7 +218,7 @@ class AppState extends ChangeNotifier {
         var got = 0, problems = 0;
         for (final k in list) {
           if (_cancel) break;
-          busyKart = k.id; down = up = null;
+          busyKart = k.id; _enter(JobPhase.connect);
           try {
             final n = await _fetch(k, current);
             got += n;
@@ -212,6 +244,7 @@ class AppState extends ChangeNotifier {
         case SyncMode.last: pick = [all.first];
         case SyncMode.fresh: pick = fresh;
         case SyncMode.ask:
+          _enter(JobPhase.choose);
           _say('Kart ${k.number}: scegli i turni');
           pick = await chooser?.call(k, all) ?? const [];
           if (pick.isEmpty) { _note(k, 'Nessun turno scelto'); return 0; }
@@ -222,7 +255,7 @@ class AppState extends ChangeNotifier {
         if (_cancel) break;
         final path = '$dir/turni/${k.id}/${s.recorded.replaceAll(RegExp('[^0-9]'), '')}_${s.name}';
         if (queue.any((q) => q.path == path)) { n++; continue; }
-        down = 0;
+        _enter(JobPhase.download);
         _say('Kart ${k.number}: scarico il turno ${s.recorded.isEmpty ? '' : 'delle ${s.recorded.substring(11, 16)} '}(${n + 1} di ${pick.length})');
         await native.download(s, path);
         // la scheda descrive il kart com'è adesso: vale per l'ultimo turno, non per quelli vecchi
@@ -253,7 +286,7 @@ class AppState extends ChangeNotifier {
       }
       Kart? k;
       for (final x in karts) { if (x.id == q.kartId) k = x; }
-      up = 0;
+      _enter(JobPhase.upload);
       _say('Kart ${q.kartNumber}: invio al portale');
       ({int code, String body}) r;
       try {

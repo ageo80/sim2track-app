@@ -18,6 +18,7 @@ import android.net.Uri;
 import android.net.wifi.ScanResult;
 import android.net.wifi.WifiManager;
 import android.net.wifi.WifiNetworkSpecifier;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.OpenableColumns;
@@ -111,7 +112,16 @@ public class MainActivity extends FlutterActivity {
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 result.success(true); break;
             case "openUrl":
-                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse((String) call.arguments))); result.success(true); }
+                try {
+                    Uri page = Uri.parse((String) call.arguments);
+                    Intent i = new Intent(Intent.ACTION_VIEW, page);
+                    // Il download dell'aggiornamento va nel browser vero; le altre pagine si aprono sopra l'app
+                    if (page.getPath() == null || !page.getPath().endsWith(".apk")) {
+                        Bundle b = new Bundle(); b.putBinder("android.support.customtabs.extra.SESSION", null);
+                        i.putExtras(b); i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", 0xFF1B2834);
+                    }
+                    startActivity(i); result.success(true);
+                }
                 catch (RuntimeException e) { result.error("io", "Nessun browser disponibile", null); }
                 break;
             case "pickFile":

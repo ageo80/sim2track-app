@@ -6,8 +6,8 @@ import 'app_state.dart';
 import 'native.dart';
 import 'pages/box_page.dart';
 import 'pages/onboarding_page.dart';
+import 'pages/portal_page.dart';
 import 'pages/sessions_page.dart';
-import 'pages/settings_page.dart';
 import 'pages/setup_page.dart';
 import 'theme.dart';
 
@@ -44,7 +44,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) => Scaffold(
         body: SafeArea(
           bottom: false,
-          child: IndexedStack(index: _tab, children: const [BoxPage(), SetupPage(), SessionsPage(), SettingsPage()]),
+          child: IndexedStack(index: _tab, children: const [BoxPage(), SetupPage(), SessionsPage(), PortalPage()]),
         ),
         bottomNavigationBar: NavigationBar(
           backgroundColor: S2T.surface,
@@ -54,7 +54,7 @@ class _HomePageState extends State<HomePage> {
             NavigationDestination(icon: Icon(Icons.download_outlined), selectedIcon: Icon(Icons.download), label: 'Box'),
             NavigationDestination(icon: Icon(Icons.tune), label: 'Assetto'),
             NavigationDestination(icon: Icon(Icons.timer_outlined), selectedIcon: Icon(Icons.timer), label: 'Turni'),
-            NavigationDestination(icon: Icon(Icons.settings_outlined), selectedIcon: Icon(Icons.settings), label: 'Impostazioni'),
+            NavigationDestination(icon: Icon(Icons.public_outlined), selectedIcon: Icon(Icons.public), label: 'Portale'),
           ],
         ),
       );

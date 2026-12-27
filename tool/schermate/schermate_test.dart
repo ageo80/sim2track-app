@@ -92,7 +92,15 @@ void main() {
     app.karts.first..number = 65..result = 'Franciacorta Karting Track, 48.725';
     await t.pump();
     await shot('box');
-    for (final tab in ['Assetto', 'Turni', 'Impostazioni']) {
+    app.busy = true; app.phase = JobPhase.download; app.busyKart = app.karts.first.id; app.message = 'Kart 65: scarico il turno delle 16:13 (1 di 1)';
+    app.native.onProgress!('down', 780 * 1024, 1229 * 1024);
+    await shot('scarico');
+    app.phase = JobPhase.upload; app.message = 'Kart 65: invio al portale';
+    app.native.onProgress!('up', 1229 * 1024, 1229 * 1024);
+    await shot('analisi');
+    app.busy = false; app.busyKart = ''; app.message = '';
+    app.native.onProgress!('down', 0, 1);
+    for (final tab in ['Assetto', 'Turni', 'Portale']) {
       await t.tap(find.text(tab).last);
       await shot(tab.toLowerCase());
     }

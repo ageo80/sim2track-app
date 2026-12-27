@@ -1,5 +1,7 @@
 # Sim2Track per Android
 
+Versione 1.1.0. Per pubblicarne una nuova cambia il numero in `pubspec.yaml`, in `lib/app_state.dart` e, sul portale, in `includes/app_release.php`.
+
 App Flutter che sostituisce il Pit-Pad: si collega al Wi-Fi del MyChron, scarica i turni, li invia al portale con la scheda assetto e mostra l'analisi.
 
 ## Prima di tutto

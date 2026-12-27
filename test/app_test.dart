@@ -128,6 +128,34 @@ void main() {
     expect(d.mods.first.to, '1400 mm');
   });
 
+  testWidgets('le barre seguono lo scarico e l’invio', (t) async {
+    await t.runAsync(ready);
+    await t.pumpWidget(const Sim2TrackApp());
+    app.busy = true; app.phase = JobPhase.download; app.message = 'Kart 1: scarico';
+    app.native.onProgress!('down', 300 * 1024, 1200 * 1024);
+    await t.pump();
+    expect(find.textContaining('25%'), findsOneWidget);
+    app.native.onProgress!('down', 900 * 1024, 1200 * 1024);
+    await t.pump();
+    expect(find.textContaining('75%'), findsOneWidget);
+    app.phase = JobPhase.upload; app.message = 'Kart 1: invio al portale';
+    app.native.onProgress!('up', 600 * 1024, 1200 * 1024);
+    await t.pump();
+    expect(find.textContaining('50%'), findsOneWidget);
+    app.native.onProgress!('up', 1200 * 1024, 1200 * 1024);
+    await t.pump();
+    expect(find.text('Kart 1: il portale analizza il turno'), findsOneWidget);
+    expect(find.text('analisi in corso'), findsOneWidget);
+    app.busy = false;
+  });
+
+  test('confronto delle versioni', () {
+    expect(AppState.newer('1.2.0', '1.1.0'), isTrue);
+    expect(AppState.newer('1.10.0', '1.9.3'), isTrue);
+    expect(AppState.newer('1.1.0', '1.1.0'), isFalse);
+    expect(AppState.newer('1.0.9', '1.1.0'), isFalse);
+  });
+
   // Schermate su un telefono piccolo e con testo ingrandito: un contenuto che esce dai bordi fa fallire la prova.
   for (final scale in [1.0, 1.3]) {
     testWidgets('schermate, testo x$scale', (t) async {
@@ -139,10 +167,13 @@ void main() {
       await t.pumpWidget(const Sim2TrackApp());
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('Scuderia Prova'), findsOneWidget);
-      for (final tab in ['Assetto', 'Turni', 'Impostazioni', 'Box']) {
+      for (final tab in ['Assetto', 'Turni', 'Portale', 'Box']) {
         await t.tap(find.text(tab).last);
         await t.pump(const Duration(milliseconds: 500));
       }
+      await t.tap(find.byTooltip('Impostazioni'));
+      await t.pump(); await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('Cambia codice'), findsOneWidget);
       await t.pumpWidget(MaterialApp(theme: buildTheme(), home: const SessionPage(id: 98, title: 'Franciacorta')));
       await t.pump(const Duration(milliseconds: 100));
       await t.pump(const Duration(milliseconds: 500));

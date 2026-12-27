@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p ~/.android
           if [ -n "$FIRMA_B64" ]; then echo "$FIRMA_B64" | base64 -d > ~/.android/debug.keystore; fi
-      - run: flutter build apk --release
+      - run: flutter build apk --release --target-platform android-arm,android-arm64
       - run: cp build/app/outputs/flutter-apk/app-release.apk Sim2Track.apk
       - uses: actions/upload-artifact@v4
         with: { name: Sim2Track-apk, path: Sim2Track.apk }

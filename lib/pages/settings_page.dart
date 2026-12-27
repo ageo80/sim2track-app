@@ -8,15 +8,12 @@ import '../widgets/common.dart';
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
-  void _open(BuildContext context, String path) =>
-      app.native.openUrl('${app.base}$path').catchError((Object e) { if (context.mounted) toast(context, '$e'); });
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: app,
-        builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(16, 20, 16, 24), children: [
-          const Text('Impostazioni', style: h1),
-          const SizedBox(height: 16),
+        builder: (context, _) => Scaffold(
+          appBar: AppBar(backgroundColor: S2T.bg, title: const Text('Impostazioni')),
+          body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
           Section(
             title: 'Cosa scaricare',
             child: Choices<SyncMode>(items: {for (final m in SyncMode.values) m: m.label}, selected: app.mode, onPick: (m) { app.mode = m; app.save(); }),
@@ -47,20 +44,15 @@ class SettingsPage extends StatelessWidget {
                 ),
               OutlinedButton(
                 onPressed: app.busy ? null : () async {
-                  if (await confirm(context, 'Cambiare codice?', 'Kart, schede e turni in attesa restano sul telefono.', 'Cambia')) await app.signOut();
+                  if (!await confirm(context, 'Cambiare codice?', 'Kart, schede e turni in attesa restano sul telefono.', 'Cambia')) return;
+                  if (context.mounted) Navigator.pop(context);
+                  await app.signOut();
                 },
                 child: const Text('Cambia codice'),
               ),
             ]),
           ),
-          Section(
-            title: 'Portale',
-            child: Wrap(spacing: 8, runSpacing: 8, children: [
-              OutlinedButton(onPressed: () => _open(context, '/hub/live.php'), child: const Text('Live in pista')),
-              OutlinedButton(onPressed: () => _open(context, '/hub/devices.php'), child: const Text('Dispositivi')),
-            ]),
-          ),
-          const Text('Sim2Track 1.0. App indipendente, non prodotta né approvata da AiM.', style: muted),
-        ]),
+          const Text('Sim2Track $appVersion. App indipendente, non prodotta né approvata da AiM.', style: muted),
+        ])),
       );
 }

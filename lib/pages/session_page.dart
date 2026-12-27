@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../widgets/charts.dart';
 import '../widgets/common.dart';
 import '../widgets/setup_form.dart';
+import 'portal_page.dart';
 
 /// Analisi di un turno: gli stessi calcoli della pagina "curva per curva" del portale.
 class SessionPage extends StatefulWidget {
@@ -66,7 +67,9 @@ class _SessionPageState extends State<SessionPage> {
   Widget build(BuildContext context) {
     final d = _d;
     return Scaffold(
-      appBar: AppBar(backgroundColor: S2T.bg, title: Text(widget.title)),
+      appBar: AppBar(backgroundColor: S2T.bg, title: Text(widget.title), actions: [
+        IconButton(tooltip: 'Apri sul portale', icon: const Icon(Icons.open_in_new), onPressed: () => openPortal(context, '/hub/academy_giro.php?id=${widget.id}')),
+      ]),
       body: d == null
           ? (_error.isEmpty ? const Center(child: CircularProgressIndicator()) : Padding(padding: const EdgeInsets.all(16), child: Notice(_error, title: 'Analisi non disponibile', action: 'Riprova', onAction: _load)))
           : ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
