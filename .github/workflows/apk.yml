@@ -13,7 +13,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, cache: true }
+        with: { channel: stable, flutter-version: 3.50.4, cache: true }
+      - uses: actions/cache@v4
+        with: { path: ~/.gradle/caches, key: 'gradle-flutter-3.50.4' }
       - run: flutter pub get
       - run: dart run tool/prepara.dart
       - name: Controllo del codice
@@ -34,7 +36,13 @@ jobs:
         run: |
           mkdir -p ~/.android
           if [ -n "$FIRMA_B64" ]; then echo "$FIRMA_B64" | base64 -d > ~/.android/debug.keystore; fi
-      - run: flutter build apk --release --target-platform android-arm,android-arm64
+      - name: Compila
+        run: |
+          for i in 1 2 3 4; do
+            flutter build apk --release --target-platform android-arm,android-arm64 && exit 0
+            echo "Tentativo $i non riuscito, riprovo"; sleep $((i * 60))
+          done
+          exit 1
       - run: cp build/app/outputs/flutter-apk/app-release.apk Sim2Track.apk
       - uses: actions/upload-artifact@v4
         with: { name: Sim2Track-apk, path: Sim2Track.apk }
