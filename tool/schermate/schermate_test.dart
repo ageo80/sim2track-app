@@ -94,6 +94,7 @@ void main() {
     await t.pumpWidget(const Sim2TrackApp());
     await shot('codice');
     await t.runAsync(ready);
+    app.dir = '';
     app.karts.first..number = 65..result = 'Franciacorta Karting Track, 48.725';
     await t.pump();
     await shot('box');

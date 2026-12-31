@@ -158,6 +158,7 @@ void main() {
 
   testWidgets('il portale resta nell’app e il tasto indietro segue le pagine', (t) async {
     await t.runAsync(ready);
+    app.dir = ''; // qui non si scrive su disco: nel tempo simulato i file non finiscono mai
     final calls = <String>[];
     var pages = 1;
     binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('sim2track/native'), (c) async {
@@ -185,10 +186,6 @@ void main() {
     await t.binding.handlePopRoute(); await t.pump();
     expect(app.tab, 0);
     expect(calls, contains('portalVisible false'));
-    for (var i = 0; i < 8; i++) { // uscendo dal portale si rilegge la flotta: si lascia finire il salvataggio
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
-      await t.pump();
-    }
     await t.runAsync(app.signOut);
     await t.pump();
     expect(calls, contains('portalForget'));
@@ -217,6 +214,7 @@ void main() {
   testWidgets('senza un kart in uso l’app lo chiede prima di scaricare', (t) async {
     phone.active = 0;
     await t.runAsync(ready);
+    app.dir = '';
     await t.pumpWidget(const Sim2TrackApp());
     expect(find.text('Scegli il kart della flotta'), findsOneWidget);
     await t.tap(find.text('Scarica e invia'));
@@ -243,6 +241,7 @@ void main() {
       t.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(() { t.view.reset(); t.platformDispatcher.clearAllTestValues(); });
       await t.runAsync(ready);
+      app.dir = '';
       await t.pumpWidget(const Sim2TrackApp());
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('Scuderia Prova'), findsOneWidget);
