@@ -5,7 +5,6 @@ import '../models.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'kart_page.dart';
-import 'portal_page.dart';
 import 'settings_page.dart';
 
 /// Il lavoro ai box: scaricare dal MyChron e inviare.
@@ -45,7 +44,7 @@ class _BoxPageState extends State<BoxPage> {
                   Section(
                     title: 'Disponibile la versione ${app.newVersion}',
                     subtitle: app.queue.isEmpty ? 'Scaricala dal portale e installala sopra questa.' : 'Prima invia i turni in attesa, poi scaricala dal portale.',
-                    child: OutlinedButton(onPressed: app.queue.isEmpty ? () => openPortal(context, app.newUrl) : null, child: const Text('Scarica l’aggiornamento')),
+                    child: OutlinedButton(onPressed: app.queue.isEmpty ? () => app.native.openUrl('${app.base}${app.newUrl}').catchError((Object e) { if (context.mounted) toast(context, '$e'); }) : null, child: const Text('Scarica l’aggiornamento')),
                   ),
                 if (app.busy || app.message.isNotEmpty) JobPanel(),
                 if (app.queue.isNotEmpty && !app.busy) _QueuePanel(),

@@ -24,11 +24,13 @@ class Native {
   Native() {
     _ch.setMethodCallHandler((c) async {
       final a = c.arguments;
+      if (c.method == 'portal' && a is Map) onPortal?.call(a['state'] as String, a['value']);
       if (c.method == 'progress' && a is Map) onProgress?.call(a['kind'] as String, (a['done'] as num).toInt(), (a['total'] as num).toInt());
     });
   }
   static const _ch = MethodChannel('sim2track/native');
   void Function(String kind, int done, int total)? onProgress;
+  void Function(String state, Object? value)? onPortal;
 
   Future<T?> _call<T>(String method, [Object? args]) async {
     try {
@@ -56,6 +58,14 @@ class Native {
   Future<void> disconnect() => _call<bool>('disconnect');
   Future<void> cancel() => _call<bool>('cancel');
   Future<void> keepScreen(bool on) => _call<bool>('keepScreen', on);
+  // Il portale dentro l'app (PortalView.java)
+  Future<void> portalOpen(String url) => _call<bool>('portalOpen', url);
+  Future<void> portalReload() => _call<bool>('portalReload');
+  Future<bool> portalBack() async => await _call<bool>('portalBack') ?? false;
+  Future<void> portalVisible(bool on) => _call<bool>('portalVisible', on);
+  Future<void> portalForget() => _call<bool>('portalForget');
+
+  /// Browser del telefono: serve per scaricare l'aggiornamento.
   Future<void> openUrl(String url) => _call<bool>('openUrl', url);
 
   Future<({String name, String path, int size})?> pickFile() async {

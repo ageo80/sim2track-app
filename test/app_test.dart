@@ -63,6 +63,8 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('s2t_test');
     phone = FakePhone(tmp.path);
     binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('sim2track/native'), phone.call);
+    // La pagina integrata vive solo su un telefono vero: qui basta che la scheda si apra
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform_views, (c) async => switch (c.method) { 'create' => 1, 'resize' => {'width': 360.0, 'height': 640.0}, _ => null });
     app = AppState(Native());
   });
   tearDown(() => tmp.deleteSync(recursive: true));
@@ -147,6 +149,40 @@ void main() {
     expect(find.text('Kart 1: il portale analizza il turno'), findsOneWidget);
     expect(find.text('analisi in corso'), findsOneWidget);
     app.busy = false;
+  });
+
+  testWidgets('il portale resta nell’app e il tasto indietro segue le pagine', (t) async {
+    await t.runAsync(ready);
+    final calls = <String>[];
+    var pages = 1;
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('sim2track/native'), (c) async {
+      if (c.method.startsWith('portal')) calls.add('${c.method} ${c.arguments ?? ''}'.trim());
+      if (c.method == 'portalBack') return pages-- > 0;
+      return phone.call(c);
+    });
+    await t.pumpWidget(const Sim2TrackApp());
+    expect(find.byType(AndroidView), findsNothing); // non si carica finché non serve
+    app.showPortal('/hub/academy_giro.php?id=98');
+    await t.pump(); await t.pump();
+    final v = t.widget<AndroidView>(find.byType(AndroidView));
+    expect((v.creationParams as Map)['url'], 'https://www.sim2track.racing/hub/academy_giro.php?id=98');
+    app.showPortal('/hub/live.php');
+    await t.pump();
+    expect(calls, contains('portalOpen https://www.sim2track.racing/hub/live.php'));
+    app.native.onPortal!('error', 'Il portale non si apre');
+    await t.pump();
+    await t.tap(find.text('Riprova'));
+    await t.pump();
+    expect(calls, contains('portalReload'));
+    expect(find.text('Riprova'), findsNothing);
+    await t.binding.handlePopRoute(); await t.pump();
+    expect(app.tab, AppState.portalTab); // c'era una pagina precedente
+    await t.binding.handlePopRoute(); await t.pump();
+    expect(app.tab, 0);
+    expect(calls, contains('portalVisible false'));
+    await t.runAsync(app.signOut);
+    await t.pump();
+    expect(calls, contains('portalForget'));
   });
 
   test('confronto delle versioni', () {

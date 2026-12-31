@@ -16,7 +16,7 @@ enum SyncMode {
   final String label;
 }
 
-const appVersion = '1.1.0';
+const appVersion = '1.2.0';
 
 /// Fasi dello scarico, nell'ordine in cui avvengono.
 enum JobPhase { connect, choose, download, upload, analyze }
@@ -48,6 +48,14 @@ class AppState extends ChangeNotifier {
   int done = 0, total = 0; // byte della fase in corso
   String newVersion = '', newUrl = ''; // versione più recente pubblicata sul portale
   bool _cancel = false;
+
+  // schermata aperta
+  static const portalTab = 3, portalHome = '/hub/dashboard.php';
+  int tab = 0;
+  String? portalPath; // pagina del portale da aprire
+
+  void showTab(int i) { tab = i; notifyListeners(); }
+  void showPortal(String path) { portalPath = path; showTab(portalTab); }
 
   /// Chiede quali turni scaricare. La imposta la schermata Box.
   Future<List<AimSession>?> Function(Kart, List<AimSession>)? chooser;
@@ -163,7 +171,8 @@ class AppState extends ChangeNotifier {
   Future<void> refreshPilots() => signIn(code);
 
   Future<void> signOut() async {
-    code = ''; kind = '';
+    code = ''; kind = ''; tab = 0; portalPath = null;
+    try { await native.portalForget(); } on AppError { /* accesso già assente */ }
     await save();
   }
 

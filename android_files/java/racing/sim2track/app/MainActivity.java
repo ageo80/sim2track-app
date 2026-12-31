@@ -18,16 +18,19 @@ import android.net.Uri;
 import android.net.wifi.ScanResult;
 import android.net.wifi.WifiManager;
 import android.net.wifi.WifiNetworkSpecifier;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.OpenableColumns;
 import android.view.WindowManager;
+import android.webkit.CookieManager;
 
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
+import io.flutter.plugin.common.StandardMessageCodec;
+import io.flutter.plugin.platform.PlatformView;
+import io.flutter.plugin.platform.PlatformViewFactory;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -64,12 +67,23 @@ public class MainActivity extends FlutterActivity {
     private volatile AimClient aim;
     private volatile boolean cancelled;
     private ConnectivityManager.NetworkCallback wifiHold;
+    private PortalView portal;
+    private boolean portalVisible = true;
 
     @Override
     public void configureFlutterEngine(FlutterEngine engine) {
         super.configureFlutterEngine(engine);
         channel = new MethodChannel(engine.getDartExecutor().getBinaryMessenger(), "sim2track/native");
         channel.setMethodCallHandler(this::onCall);
+        engine.getPlatformViewsController().getRegistry().registerViewFactory("sim2track/portale", new PlatformViewFactory(StandardMessageCodec.INSTANCE) {
+            @Override public PlatformView create(Context context, int id, Object args) {
+                Map<?, ?> a = (Map<?, ?>) args;
+                portalVisible = true;
+                // serve l'Activity e non il contesto ricevuto: menu a tendina e conferme aprono finestre
+                portal = new PortalView(MainActivity.this, (String) a.get("url"), (String) a.get("version"), e -> channel.invokeMethod("portal", e));
+                return portal;
+            }
+        });
     }
 
     private void onCall(MethodCall call, MethodChannel.Result result) {
@@ -115,15 +129,15 @@ public class MainActivity extends FlutterActivity {
                 try {
                     Uri page = Uri.parse((String) call.arguments);
                     Intent i = new Intent(Intent.ACTION_VIEW, page);
-                    // Il download dell'aggiornamento va nel browser vero; le altre pagine si aprono sopra l'app
-                    if (page.getPath() == null || !page.getPath().endsWith(".apk")) {
-                        Bundle b = new Bundle(); b.putBinder("android.support.customtabs.extra.SESSION", null);
-                        i.putExtras(b); i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", 0xFF1B2834);
-                    }
                     startActivity(i); result.success(true);
                 }
                 catch (RuntimeException e) { result.error("io", "Nessun browser disponibile", null); }
                 break;
+            case "portalOpen": if (portal != null) { portalVisible = true; portal.open((String) call.arguments); } result.success(true); break;
+            case "portalReload": if (portal != null) portal.reload(); result.success(true); break;
+            case "portalBack": result.success(portal != null && portal.back()); break;
+            case "portalVisible": portalVisible = Boolean.TRUE.equals(call.arguments); if (portal != null) portal.visible(portalVisible); result.success(true); break;
+            case "portalForget": CookieManager.getInstance().removeAllCookies(null); CookieManager.getInstance().flush(); result.success(true); break;
             case "pickFile":
                 if (waitingFile != null) { result.error("io", "Scelta del file già aperta", null); break; }
                 waitingFile = result;
@@ -269,6 +283,7 @@ public class MainActivity extends FlutterActivity {
     @Override
     protected void onActivityResult(int code, int res, Intent data) {
         super.onActivityResult(code, res, data);
+        if (code == PortalView.PICK) { if (portal != null) portal.picked(res == Activity.RESULT_OK ? data : null); return; }
         if (code != PICK_FILE || waitingFile == null) return;
         MethodChannel.Result r = waitingFile; waitingFile = null;
         Uri u = res == Activity.RESULT_OK && data != null ? data.getData() : null;
@@ -292,6 +307,12 @@ public class MainActivity extends FlutterActivity {
         Map<String, Object> m = new HashMap<>(); m.put("name", name); m.put("path", f.getAbsolutePath()); m.put("size", n);
         return m;
     }
+
+    @Override
+    protected void onPause() { if (portal != null) portal.visible(false); super.onPause(); }
+
+    @Override
+    protected void onResume() { super.onResume(); if (portal != null && portalVisible) portal.visible(true); }
 
     @Override
     protected void onDestroy() {

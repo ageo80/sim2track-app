@@ -1,6 +1,6 @@
 # Sim2Track per Android
 
-Versione 1.1.0. Per pubblicarne una nuova cambia il numero in `pubspec.yaml`, in `lib/app_state.dart` e, sul portale, in `includes/app_release.php`.
+Versione 1.2.0. Per pubblicarne una nuova cambia il numero in `pubspec.yaml`, in `lib/app_state.dart` e, sul portale, in `includes/app_release.php`.
 
 App Flutter che sostituisce il Pit-Pad: si collega al Wi-Fi del MyChron, scarica i turni, li invia al portale con la scheda assetto e mostra l'analisi.
 
@@ -53,3 +53,8 @@ Se il telefono non trova il MyChron, collegalo a mano dalle impostazioni Wi-Fi e
 - `android_files/java/.../AimClient.java`: protocollo del MyChron, lo stesso di `aim_protocol.h`.
 - `android_files/java/.../MainActivity.java`: Wi-Fi, permessi, file.
 - `test/`: prove con un telefono finto e un turno inventato.
+
+## Portale dentro l'app
+La scheda Portale è una pagina integrata (`PortalView.java`). L'accesso si fa una volta con email e password del portale e, con "Resta collegato", vale 60 giorni dall'ultimo uso. "Cambia codice" nell'app cancella anche questo accesso. Restano nell'app il portale e l'accesso con Steam; gli altri siti si aprono nel browser.
+
+Il flusso "Prova su emulatore" apre la pagina su un telefono Android simulato e salva le immagini nel ramo `prova-immagini`: parte inviando il ramo `prova`.

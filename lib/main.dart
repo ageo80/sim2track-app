@@ -27,35 +27,42 @@ class Sim2TrackApp extends StatelessWidget {
         theme: buildTheme(),
         home: ListenableBuilder(
           listenable: app,
-          builder: (context, _) => !app.loaded ? const Scaffold(body: Center(child: CircularProgressIndicator())) : (app.signedIn ? const HomePage() : const OnboardingPage()),
+          builder: (context, _) => !app.loaded ? const Scaffold(body: Center(child: CircularProgressIndicator())) : (app.signedIn ? HomePage(key: ValueKey(app.code)) : const OnboardingPage()),
         ),
       );
 }
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
 
-class _HomePageState extends State<HomePage> {
-  int _tab = 0;
+  /// Tasto indietro: prima le pagine del portale, poi la scheda Box, poi si esce.
+  Future<void> _back() async {
+    if (app.tab == AppState.portalTab && await app.native.portalBack()) return;
+    app.showTab(0);
+  }
+
+  void _select(int i) => i == AppState.portalTab && app.tab == i ? app.showPortal(AppState.portalHome) : app.showTab(i);
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          bottom: false,
-          child: IndexedStack(index: _tab, children: const [BoxPage(), SetupPage(), SessionsPage(), PortalPage()]),
-        ),
-        bottomNavigationBar: NavigationBar(
-          backgroundColor: S2T.surface,
-          selectedIndex: _tab,
-          onDestinationSelected: (i) => setState(() => _tab = i),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.download_outlined), selectedIcon: Icon(Icons.download), label: 'Box'),
-            NavigationDestination(icon: Icon(Icons.tune), label: 'Assetto'),
-            NavigationDestination(icon: Icon(Icons.timer_outlined), selectedIcon: Icon(Icons.timer), label: 'Turni'),
-            NavigationDestination(icon: Icon(Icons.public_outlined), selectedIcon: Icon(Icons.public), label: 'Portale'),
-          ],
+  Widget build(BuildContext context) => PopScope(
+        canPop: app.tab == 0,
+        onPopInvokedWithResult: (done, _) { if (!done) unawaited(_back()); },
+        child: Scaffold(
+          body: SafeArea(
+            bottom: false,
+            child: IndexedStack(index: app.tab, children: [const BoxPage(), const SetupPage(), const SessionsPage(), PortalPage(active: app.tab == AppState.portalTab)]),
+          ),
+          bottomNavigationBar: NavigationBar(
+            backgroundColor: S2T.surface,
+            selectedIndex: app.tab,
+            onDestinationSelected: _select,
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.download_outlined), selectedIcon: Icon(Icons.download), label: 'Box'),
+              NavigationDestination(icon: Icon(Icons.tune), label: 'Assetto'),
+              NavigationDestination(icon: Icon(Icons.timer_outlined), selectedIcon: Icon(Icons.timer), label: 'Turni'),
+              NavigationDestination(icon: Icon(Icons.public_outlined), selectedIcon: Icon(Icons.public), label: 'Portale'),
+            ],
+          ),
         ),
       );
 }

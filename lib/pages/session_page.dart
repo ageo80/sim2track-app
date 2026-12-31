@@ -68,7 +68,7 @@ class _SessionPageState extends State<SessionPage> {
     final d = _d;
     return Scaffold(
       appBar: AppBar(backgroundColor: S2T.bg, title: Text(widget.title), actions: [
-        IconButton(tooltip: 'Apri sul portale', icon: const Icon(Icons.open_in_new), onPressed: () => openPortal(context, '/hub/academy_giro.php?id=${widget.id}')),
+        IconButton(tooltip: 'Apri sul portale', icon: const Icon(Icons.public), onPressed: () => openPortal(context, '/hub/academy_giro.php?id=${widget.id}')),
       ]),
       body: d == null
           ? (_error.isEmpty ? const Center(child: CircularProgressIndicator()) : Padding(padding: const EdgeInsets.all(16), child: Notice(_error, title: 'Analisi non disponibile', action: 'Riprova', onAction: _load)))

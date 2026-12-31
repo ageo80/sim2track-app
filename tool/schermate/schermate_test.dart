@@ -66,6 +66,8 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('s2t_test');
     phone = FakePhone(tmp.path);
     binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('sim2track/native'), phone.call);
+    // La pagina integrata vive solo su un telefono vero: qui basta che la scheda si apra
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform_views, (c) async => switch (c.method) { 'create' => 1, 'resize' => {'width': 360.0, 'height': 640.0}, _ => null });
     app = AppState(Native());
   });
   tearDown(() => tmp.deleteSync(recursive: true));
