@@ -9,7 +9,7 @@ import 'package:sim2track_app/native.dart';
 const _page = 'data:text/html,<meta name=viewport content="width=device-width"><body style="background:%23243443;color:white;font-size:20px;padding:20px">'
     '<input type=file multiple onchange="document.getElementById(\'r\').textContent=\'SCELTI \'+this.files.length"><p id=r>nessun file</p>'
     '<p><select style="font-size:20px"><option>Asciutto<option>Bagnato</select></p>'
-    '<p><button style="font-size:24px" onclick="document.getElementById(\'c\').textContent=confirm(\'Confermi?\')?\'CONFERMATO\':\'NO\'">Conferma</button> <span id=c></span></p>'
+    '<p><button style="font-size:24px" onclick="document.getElementById(\'c\').textContent=confirm(\'Confermi?\')?\'CONFERMATO\':\'NO\'">Prova</button> <span id=c></span></p>'
     '<p><a style="color:cyan;font-size:24px" href="https://example.com/">Esterno</a></p>';
 
 Future<void> main() async {

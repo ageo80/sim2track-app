@@ -16,7 +16,7 @@ adb shell input keyevent 4; sleep 3; shot 03_indietro_chiude_tastiera; adb shell
 at gare; sleep 14; shot 05_gare
 at indietro; sleep 9; shot 06_indietro
 at comandi; sleep 5; tap 'Choose|Scegli|Files'; sleep 7; shot 07_file; tap 'turno1'; sleep 5; shot 08_file_scelto
-tap 'Conferma'; sleep 3; shot 09_conferma; tap 'OK'; sleep 2; shot 10_confermato
+tap '^Prova$'; sleep 3; shot 09_conferma; tap '^(Conferma|CONFERMA)$'; sleep 2; shot 10_confermato
 tap 'Asciutto'; sleep 3; shot 11_menu; tap 'Bagnato'; sleep 2; shot 12_menu_scelto
 tap 'Esterno'; sleep 9; shot 13_esterno; adb shell am start -n racing.sim2track.app/.MainActivity
 at ritorno; sleep 5; shot 14_ritorno

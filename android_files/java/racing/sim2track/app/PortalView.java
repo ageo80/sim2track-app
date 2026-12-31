@@ -1,6 +1,7 @@
 package racing.sim2track.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.DownloadManager;
 import android.content.ClipData;
 import android.content.Context;
@@ -9,8 +10,10 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.net.http.SslError;
 import android.os.Environment;
+import android.view.ContextThemeWrapper;
 import android.view.View;
 import android.webkit.CookieManager;
+import android.webkit.JsResult;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.SslErrorHandler;
 import android.webkit.URLUtil;
@@ -45,7 +48,8 @@ final class PortalView implements PlatformView {
     @SuppressWarnings("SetJavaScriptEnabled")
     PortalView(Activity activity, String url, String version, Listener listener) {
         this.activity = activity; this.listener = listener;
-        web = new WebView(activity);
+        // Tema del telefono: senza, menu a tendina e finestre hanno l'aspetto di Android 2
+        web = new WebView(new ContextThemeWrapper(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         web.setBackgroundColor(0xFF1B2834);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -167,6 +171,16 @@ final class PortalView implements PlatformView {
 
     private final class Chrome extends WebChromeClient {
         @Override public void onProgressChanged(WebView v, int p) { if (!failed) send("loading", p); }
+        @Override public boolean onJsAlert(WebView v, String url, String message, JsResult r) { return ask(message, r, false); }
+        @Override public boolean onJsConfirm(WebView v, String url, String message, JsResult r) { return ask(message, r, true); }
+        private boolean ask(String message, JsResult r, boolean choice) {
+            if (activity.isFinishing()) { r.cancel(); return true; }
+            AlertDialog.Builder b = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert).setMessage(message)
+                    .setPositiveButton(choice ? "Conferma" : "Ho capito", (d, w) -> r.confirm()).setOnCancelListener(d -> r.cancel());
+            if (choice) b.setNegativeButton("Annulla", (d, w) -> r.cancel());
+            b.show();
+            return true;
+        }
         @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
             picked(null);
             picking = cb;
