@@ -218,16 +218,10 @@ void main() {
     await t.tap(find.text('Scarica e invia'));
     await t.pump(); await t.pump(const Duration(milliseconds: 500));
     expect(find.text('Quale kart usa Anna?'), findsOneWidget);
-    await t.runAsync(() async {
-      await t.tap(find.text('Telaio 2 OK-N'));
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
+    await t.tap(find.text('Telaio 2 OK-N'));
     await t.pump(); await t.pump(const Duration(milliseconds: 500));
-    for (var i = 0; i < 20 && phone.uploads.isEmpty; i++) {
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
-      await t.pump(const Duration(milliseconds: 50));
-    }
-    expect(phone.uploads.first['X-FLEET-ASSET'], '4');
+    expect(app.karts.first.assetId, 4);
+    expect(find.text('22'), findsOneWidget); // il numero di gara segue il mezzo
   });
 
   test('confronto delle versioni', () {

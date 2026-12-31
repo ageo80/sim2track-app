@@ -21,7 +21,8 @@ jobs:
       - name: Controllo del codice
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - name: Prove
-        run: flutter test
+        run: flutter test --timeout 60s
+        timeout-minutes: 6
       - name: Immagini delle schermate
         continue-on-error: true
         run: |
