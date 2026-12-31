@@ -1,0 +1,150 @@
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{a7da686 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{1e0eb47 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{45dff74 com.android.htmlviewer/10115} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7934c9d com.google.android.health.connect.backuprestore/10176} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{97da512 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{9145549 com.google.android.apps.messaging/10131} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7159ee0 com.google.android.soundpicker/10137} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{bdd1599 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{70d005e com.google.android.configupdater/10130} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{d59fc3f com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{1e5c90c com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{d607255 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7a4c46a com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8fc1d5b com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{3ac69f8 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{682ded1 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c42bd36 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{bd53437 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{93a2da4 com.google.android.hotspot2.osulogin/10182} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{885970d com.android.simappdialog/10112} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{5f576c2 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{fbedcd3 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{9be8010 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{b994571 com.android.camera2/10146} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{6283d0e com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{890732f com.google.android.deskclock/10152} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{df38d3c com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{f1abe4e com.google.android.as/10123} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{9e8963a com.google.android.gm/10140} BLOCKED
+12-31 17:24:43.451   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7af1c1a com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-31 17:24:43.452   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{63b134b com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-31 17:24:43.452   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{e0a4128 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-31 17:24:43.452   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7281e41 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c92dfe6 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{ca59927 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{25647d4 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{a975d7d com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c9d1472 com.android.printspooler/10104} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{d48a0c3 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{2ba0d40 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8c15479 com.android.dreams.basic/10103} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{a405be com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{e8a861f com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{d2bd6c com.google.android.as.oss/10121} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{cf9bf35 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{a38a25 com.google.android.devicelockcontroller/10179} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{1d5da53 com.google.android.dialer/10128} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{696bfca com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{cdb653b com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8e44458 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{a1419b1 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{a490e96 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{1911a17 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{5854e04 com.google.android.captiveportallogin/10113} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{29f9fed com.android.musicfx/10088} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{eff7e22 com.google.android.apps.docs/10155} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8c341bd com.google.android.apps.maps/10154} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{b8340b3 com.google.android.modulemetadata/10147} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{20b4670 com.google.android.markup/10135} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8e34de9 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{75747fa com.google.android.rkpdapp/10172} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{841d39f com.google.android.contacts/10153} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7b6599c com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{299dfa5 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c46af7a com.android.chrome/10149} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{5ec132b com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{19d7388 com.google.android.apps.customization.pixel/10143} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c6dd121 com.google.android.tag/10082} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{1004946 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{86e9089 com.google.android.partnersetup/10125} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{596b707 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{35a4034 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{9355e5d com.google.android.nearby.halfsheet/10190} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{767b3d2 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{65dbca3 com.google.android.safetycenter.resources/10183} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{e752ba0 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8ee8359 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{9693b1e com.google.android.connectivity.resources/10189} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{9057fff com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{29161cc com.google.android.feedback/10162} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{37afc15 com.google.android.printservice.recommendation/10110} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{169eb2a com.google.android.apps.photos/10144} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{cf49165 com.google.android.calendar/10145} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c3c1d1b com.google.android.documentsui/10098} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{458ceb8 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{31c4491 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{9138ff6 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{1756ff7 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7281e64 com.google.mainline.telemetry/10151} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{aaf98cd com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8e0b582 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{3871493 com.android.wallpaper.livepicker/10090} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{57abcd0 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{3a9f4c9 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{468a7ce com.google.mainline.adservices/10136} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{b0466ef com.android.imsserviceentitlement/10117} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{416d5fc com.google.android.healthconnect.controller/10175} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{fd41485 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{f6b72da com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c5a830b com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{bf955e8 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{ac67401 com.android.bookmarkprovider/10114} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{79de2a6 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{bac44e7 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{701e894 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-31 17:24:43.460   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7254f3d com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{f358332 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{26e4883 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{2a645d8 com.google.android.settings.intelligence/10118} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{3c53258 com.google.android.projection.gearhead/10124} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{39ca239 com.google.android.uwb.resources/10186} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{deaa645 com.android.cts.ctsshim/10178} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{434a07e com.google.android.wifi.resources/10180} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{2c2e9df com.google.android.wifi.dialog/10181} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{1b9b62c com.google.android.apps.wallpaper/10159} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{39c28f5 com.google.android.odad/10122} BLOCKED
+12-31 17:24:43.461   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{76468a com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{49644fb com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{2220918 com.google.android.apps.youtube.music/10156} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{7d35f71 com.android.bluetoothmidiservice/10107} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{e7a4156 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{10fa0a8 com.google.android.cellbroadcastreceiver/10185} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{87a35d7 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{3ba9ec4 android.auto_generated_rro_product__/10069} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{26d81ad com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{8ac7c1 com.google.android.inputmethod.latin/10142} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{ef11ce2 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-31 17:24:43.462   518  1087 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{c425873 com.google.android.apps.restore/10120} BLOCKED
+12-31 17:24:43.500  8272  8272 W g.sim2track.app: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-31 17:24:43.500  8272  8272 W g.sim2track.app: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-31 17:24:43.500  8272  8272 W g.sim2track.app: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-31 17:24:43.500  8272  8272 W g.sim2track.app: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 17:24:43.500  8272  8272 W g.sim2track.app: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 17:24:43.572   518   910 I ActivityManager: Start proc 8361:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {racing.sim2track.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 17:24:43.611   518  1087 D ConnectivityService: requestNetwork for uid/pid:10192/8272 activeRequest: null callbackRequest: 159 [NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: racing.sim2track.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 17:24:43.611   518   749 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: racing.sim2track.app UnderlyingNetworks: Null] ]
+12-31 17:24:43.612   518   749 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: racing.sim2track.app UnderlyingNetworks: Null] ]
+12-31 17:24:43.612   518   749 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: racing.sim2track.app UnderlyingNetworks: Null] ]
+12-31 17:24:43.612   518   749 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: racing.sim2track.app UnderlyingNetworks: Null] ]
+12-31 17:24:43.757  8272  8272 D FlutterJNI: Sending viewport metrics to the engine.
+12-31 17:24:43.852  8272  8272 D FlutterJNI: Sending viewport metrics to the engine.
+12-31 17:24:45.077  8272  8284 I g.sim2track.app: NativeAlloc concurrent copying GC freed 61715(3227KB) AllocSpace objects, 4(80KB) LOS objects, 49% free, 3377KB/6754KB, paused 32us,14us total 114.980ms
+12-31 17:24:58.638   518   910 W ProcessStats: Tracking association SourceState{556b0ac racing.sim2track.app/10192 BTop #13335} whose proc state 2 is better than process ProcessState{bc30ebb com.google.android.gms/10129 pkg=com.google.android.gms} proc state 14 (7 skipped)
+12-31 17:25:33.390  8272  8272 I flutter : PROVA gare
+12-31 17:25:53.391  8272  8272 I flutter : PROVA indietro
+12-31 17:26:08.392  8272  8272 I flutter : PROVA comandi
+12-31 17:26:28.975   518   572 I AppsFilter: interaction: PackageSetting{ed44e1 racing.sim2track.app/10192} -> PackageSetting{e21d738 com.google.android.contacts/10153} BLOCKED
+12-31 17:27:38.395  8272  8272 I flutter : PROVA box
+12-31 17:27:46.396  8272  8272 I flutter : PROVA ritorno
+12-31 17:27:56.397  8272  8272 I flutter : PROVA assente
