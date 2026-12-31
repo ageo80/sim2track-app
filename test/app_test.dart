@@ -185,6 +185,10 @@ void main() {
     await t.binding.handlePopRoute(); await t.pump();
     expect(app.tab, 0);
     expect(calls, contains('portalVisible false'));
+    for (var i = 0; i < 8; i++) { // uscendo dal portale si rilegge la flotta: si lascia finire il salvataggio
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      await t.pump();
+    }
     await t.runAsync(app.signOut);
     await t.pump();
     expect(calls, contains('portalForget'));
