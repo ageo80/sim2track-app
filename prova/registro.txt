@@ -1,0 +1,72 @@
+12-31 17:33:05.845  1286  1317 W LegacyMessageQueue: 	at android.window.WindowOnBackInvokedDispatcher.clear(WindowOnBackInvokedDispatcher.java:357)
+12-31 17:33:05.845  1286  1317 W LegacyMessageQueue: 	at android.window.WindowOnBackInvokedDispatcher.detachFromWindow(WindowOnBackInvokedDispatcher.java:165)
+12-31 17:33:07.310  2260  2341 D FlutterJNI: flutter (null) was loaded normally!
+12-31 17:33:07.975  2260  2387 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-31 17:33:08.074  2260  2407 I flutter : The Dart VM service is listening on http://127.0.0.1:44033/8_Iej-ahoEU=/
+12-31 17:33:09.884  2260  2260 I flutter : PROVA avvio
+12-31 17:33:11.309   656  2272 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9ddee6a, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:33:17.890  2260  2260 I flutter : PROVA accesso
+12-31 17:33:19.043   656  1205 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bef9e18, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:33:41.259  4042  4042 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:33:41.272  4042  4042 I AndroidRuntime: Using default boot image
+12-31 17:33:41.272  4042  4042 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:33:41.590  4042  4042 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:33:43.568  4042  4042 D AndroidRuntime: Shutting down VM
+12-31 17:33:45.553  4123  4123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:33:45.558  4123  4123 I AndroidRuntime: Using default boot image
+12-31 17:33:45.558  4123  4123 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:33:45.733  4123  4123 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:33:46.993  4123  4123 D AndroidRuntime: Shutting down VM
+12-31 17:33:49.857   656   994 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6a3db9e, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:33:57.225   656  1920 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d93b5b9, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:34:01.954   656  1103 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@39ff982, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:34:32.915  2260  2260 I flutter : PROVA gare
+12-31 17:34:33.243   656  1914 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3f51726, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:34:52.919  2260  2260 I flutter : PROVA indietro
+12-31 17:35:07.926  2260  2260 I flutter : PROVA comandi
+12-31 17:35:13.605  5228  5228 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:35:13.613  5228  5228 I AndroidRuntime: Using default boot image
+12-31 17:35:13.613  5228  5228 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:35:13.767  5228  5228 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:35:14.930  5228  5228 D AndroidRuntime: Shutting down VM
+12-31 17:35:16.698   656  1948 D CoreBackPreview: Window{bb59651 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@215a6af, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:35:23.247  5365  5365 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:35:23.251  5365  5365 I AndroidRuntime: Using default boot image
+12-31 17:35:23.251  5365  5365 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:35:23.376  5365  5365 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:35:24.430  5365  5365 D AndroidRuntime: Shutting down VM
+12-31 17:35:30.616  5393  5393 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:35:30.620  5393  5393 I AndroidRuntime: Using default boot image
+12-31 17:35:30.620  5393  5393 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:35:30.738  5393  5393 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:35:31.901  5393  5393 D AndroidRuntime: Shutting down VM
+12-31 17:35:32.903   656  1948 D CoreBackPreview: Window{47ef13 u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7aa1b05, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:35:36.123  5419  5419 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:35:36.127  5419  5419 I AndroidRuntime: Using default boot image
+12-31 17:35:36.127  5419  5419 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:35:36.252  5419  5419 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:35:37.293  5419  5419 D AndroidRuntime: Shutting down VM
+12-31 17:35:40.507  5472  5472 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:35:40.512  5472  5472 I AndroidRuntime: Using default boot image
+12-31 17:35:40.512  5472  5472 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:35:40.629  5472  5472 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:35:41.793  5472  5472 D AndroidRuntime: Shutting down VM
+12-31 17:35:42.717   656  1160 D CoreBackPreview: Window{a58110 u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bb6151a, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:35:45.996  5498  5498 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:35:46.001  5498  5498 I AndroidRuntime: Using default boot image
+12-31 17:35:46.001  5498  5498 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:35:46.119  5498  5498 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:35:47.169  5498  5498 D AndroidRuntime: Shutting down VM
+12-31 17:35:50.370  5524  5524 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:35:50.374  5524  5524 I AndroidRuntime: Using default boot image
+12-31 17:35:50.374  5524  5524 I AndroidRuntime: Leaving lock profiling enabled
+12-31 17:35:50.490  5524  5524 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 17:35:51.579  5524  5524 D AndroidRuntime: Shutting down VM
+12-31 17:35:53.209   656  1160 D CoreBackPreview: Window{757ec05 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b256067, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:35:53.209   656  2885 D CoreBackPreview: Window{757ec05 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8f39e14, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:36:02.442   656  2885 D CoreBackPreview: Window{757ec05 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@45640f7, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:36:57.929  2260  2260 I flutter : PROVA box
+12-31 17:36:57.969   656  1948 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@790e464, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 17:37:05.930  2260  2260 I flutter : PROVA ritorno
+12-31 17:37:05.961   656   671 D CoreBackPreview: Window{6021dfe u0 racing.sim2track.app/racing.sim2track.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6f5eb82, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-31 17:37:15.934  2260  2260 I flutter : PROVA assente
