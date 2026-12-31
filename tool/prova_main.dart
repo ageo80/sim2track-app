@@ -25,7 +25,7 @@ Future<void> main() async {
   await step('accesso', 75, () => app.showPortal('/hub/dashboard.php'));
   await step('gare', 20, () => app.showPortal('/events.php'));
   await step('indietro', 15, () => unawaited(app.native.portalBack()));
-  await step('comandi', 110, () => unawaited(app.native.portalOpen(_page)));
+  await step('comandi', 130, () => unawaited(app.native.portalOpen(_page)));
   await step('box', 8, () => app.showTab(0));
   await step('ritorno', 10, () => app.showTab(3));
   await step('assente', 15, () => unawaited(app.native.portalOpen('https://non-esiste.sim2track.racing/')));
