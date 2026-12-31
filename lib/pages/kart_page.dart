@@ -67,7 +67,7 @@ class _KartPageState extends State<KartPage> {
               NumberStepper(label: 'Numero del kart', value: '${k.number}', onStep: (d) { setState(() => k.number = (k.number + d).clamp(1, 999).toInt()); app.save(); }),
               const SizedBox(height: 16),
               Choices<int>(items: {for (final p in app.pilots) p.id: p.name}, selected: k.pilotId, onPick: (id) {
-                setState(() { k.pilotId = id; k.pilotName = app.pilots.firstWhere((p) => p.id == id).name; });
+                setState(() { if (k.pilotId != id) k.assetId = -1; k.pilotId = id; k.pilotName = app.pilots.firstWhere((p) => p.id == id).name; });
                 app.save();
               }),
             ]),

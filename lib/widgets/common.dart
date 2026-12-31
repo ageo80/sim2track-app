@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../app_state.dart';
 import '../theme.dart';
 
 void toast(BuildContext context, String m) => ScaffoldMessenger.of(context)
@@ -21,6 +22,29 @@ Future<bool> confirm(BuildContext context, String title, String text, String act
       ),
     ) ??
     false;
+
+/// Con quale kart è stato fatto il turno. null = chiuso senza scegliere, 0 = nessuno.
+Future<int?> askFleetKart(BuildContext context, int pilotId, {required String title, int? selected}) => showModalBottomSheet<int>(
+      context: context, backgroundColor: S2T.surface, isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(c).height * 0.75),
+          child: ListView(shrinkWrap: true, padding: const EdgeInsets.symmetric(vertical: 16), children: [
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(title, style: h2)),
+            const Padding(padding: EdgeInsets.fromLTRB(20, 4, 20, 8), child: Text('Le ore motore si contano su questo kart.', style: muted)),
+            for (final f in app.fleetFor(pilotId))
+              ListTile(
+                minTileHeight: 60,
+                leading: SizedBox(width: 44, child: f.number > 0 ? Text('${f.number}', style: numStyle(28)) : const Icon(Icons.sports_motorsports_outlined, color: S2T.muted)),
+                title: Text(f.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500)),
+                trailing: f.id == selected ? const Icon(Icons.check, color: S2T.mint) : null,
+                onTap: () => Navigator.pop(c, f.id),
+              ),
+            ListTile(minTileHeight: 60, leading: const SizedBox(width: 44, child: Icon(Icons.block, color: S2T.muted)), title: const Text('Nessuno di questi'), trailing: selected == 0 ? const Icon(Icons.check, color: S2T.mint) : null, onTap: () => Navigator.pop(c, 0)),
+          ]),
+        ),
+      ),
+    );
 
 /// Riquadro con titolo.
 class Section extends StatelessWidget {

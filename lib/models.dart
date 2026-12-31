@@ -7,11 +7,24 @@ String _s(Object? v) => v is String ? v : '';
 List<Map<String, dynamic>> _maps(Object? v) => v is List ? [for (final e in v) if (e is Map) Map<String, dynamic>.from(e)] : [];
 
 class Pilot {
-  const Pilot(this.id, this.name, this.email);
+  const Pilot(this.id, this.name, this.email, {this.karts = const [], this.kart = 0});
   final int id;
   final String name, email;
-  factory Pilot.fromJson(Map<String, dynamic> j) => Pilot(_i(j['id']), _s(j['name']), _s(j['email']));
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'email': email};
+  final List<int> karts; // mezzi della flotta che può usare
+  final int kart; // quello in uso, 0 se da scegliere
+  factory Pilot.fromJson(Map<String, dynamic> j) =>
+      Pilot(_i(j['id']), _s(j['name']), _s(j['email']), karts: [for (final e in j['karts'] is List ? j['karts'] as List : const []) if (e is num) e.toInt()], kart: _i(j['kart']));
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'email': email, 'karts': karts, 'kart': kart};
+}
+
+/// Un mezzo della flotta sul portale: lì si contano le ore motore.
+class FleetKart {
+  const FleetKart(this.id, this.name, this.number);
+  final int id, number;
+  final String name;
+  String get label => number > 0 ? '#$number $name' : name;
+  factory FleetKart.fromJson(Map<String, dynamic> j) => FleetKart(_i(j['id']), _s(j['name']), _i(j['number']));
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'number': number};
 }
 
 /// Scheda assetto. [confirmed] resta falso finché qualcuno non la controlla: prima di allora non viene inviata.
@@ -55,9 +68,10 @@ class KartSetup {
 
 /// Un kart con il suo MyChron e il suo pilota.
 class Kart {
-  Kart({required this.id, this.number = 1, this.pilotId = 0, this.pilotName = '', this.ssid = '', this.bssid = '', KartSetup? setup}) : setup = setup ?? KartSetup();
+  Kart({required this.id, this.number = 1, this.pilotId = 0, this.pilotName = '', this.ssid = '', this.bssid = '', this.assetId = -1, KartSetup? setup}) : setup = setup ?? KartSetup();
   final String id;
   int number, pilotId;
+  int assetId; // mezzo della flotta: -1 quello in uso del pilota, 0 nessuno
   String pilotName, ssid, bssid;
   String result = '';
   bool resultOk = true;
@@ -68,13 +82,13 @@ class Kart {
   factory Kart.fromJson(Map<String, dynamic> j) {
     final st = j['setup'];
     return Kart(
-      id: _s(j['id']), number: _i(j['number'], 1), pilotId: _i(j['pilotId']), pilotName: _s(j['pilotName']), ssid: _s(j['ssid']), bssid: _s(j['bssid']),
+      id: _s(j['id']), number: _i(j['number'], 1), pilotId: _i(j['pilotId']), pilotName: _s(j['pilotName']), ssid: _s(j['ssid']), bssid: _s(j['bssid']), assetId: _i(j['assetId'], -1),
       setup: st is Map ? KartSetup.fromJson(Map<String, dynamic>.from(st)) : null,
     )
       ..result = _s(j['result'])
       ..resultOk = j['resultOk'] != false;
   }
-  Map<String, dynamic> toJson() => {'id': id, 'number': number, 'pilotId': pilotId, 'pilotName': pilotName, 'ssid': ssid, 'bssid': bssid, 'result': result, 'resultOk': resultOk, 'setup': setup.toJson()};
+  Map<String, dynamic> toJson() => {'id': id, 'number': number, 'pilotId': pilotId, 'pilotName': pilotName, 'ssid': ssid, 'bssid': bssid, 'assetId': assetId, 'result': result, 'resultOk': resultOk, 'setup': setup.toJson()};
 }
 
 /// Un turno presente sul MyChron.
@@ -88,9 +102,10 @@ class AimSession {
 
 /// Un turno scaricato che aspetta di arrivare sul portale.
 class QueueItem {
-  QueueItem({required this.path, required this.name, required this.recorded, required this.kartId, required this.kartNumber, required this.pilotId, required this.pilotName, required this.ssid, required this.sentKey, this.setup, this.error = '', this.blocked = false});
+  QueueItem({required this.path, required this.name, required this.recorded, required this.kartId, required this.kartNumber, required this.pilotId, required this.pilotName, required this.ssid, required this.sentKey, this.assetId, this.setup, this.error = '', this.blocked = false});
   final String path, name, recorded, kartId, pilotName, ssid, sentKey;
   final int kartNumber, pilotId;
+  final int? assetId; // fissato allo scarico: cambiare kart dopo non sposta i turni in attesa
   final KartSetup? setup;
   String error;
   bool blocked; // il portale lo ha rifiutato: non si riprova da solo
@@ -98,21 +113,21 @@ class QueueItem {
   factory QueueItem.fromJson(Map<String, dynamic> j) {
     final st = j['setup'];
     return QueueItem(
-      path: _s(j['path']), name: _s(j['name']), recorded: _s(j['recorded']), kartId: _s(j['kartId']), kartNumber: _i(j['kartNumber'], 1), pilotId: _i(j['pilotId']), pilotName: _s(j['pilotName']), ssid: _s(j['ssid']), sentKey: _s(j['sentKey']),
+      path: _s(j['path']), name: _s(j['name']), recorded: _s(j['recorded']), kartId: _s(j['kartId']), kartNumber: _i(j['kartNumber'], 1), pilotId: _i(j['pilotId']), pilotName: _s(j['pilotName']), ssid: _s(j['ssid']), sentKey: _s(j['sentKey']), assetId: j['assetId'] is num ? _i(j['assetId']) : null,
       setup: st is Map ? KartSetup.fromJson(Map<String, dynamic>.from(st)) : null, error: _s(j['error']), blocked: j['blocked'] == true,
     );
   }
-  Map<String, dynamic> toJson() => {'path': path, 'name': name, 'recorded': recorded, 'kartId': kartId, 'kartNumber': kartNumber, 'pilotId': pilotId, 'pilotName': pilotName, 'ssid': ssid, 'sentKey': sentKey, 'setup': setup?.toJson(), 'error': error, 'blocked': blocked};
+  Map<String, dynamic> toJson() => {'path': path, 'name': name, 'recorded': recorded, 'kartId': kartId, 'kartNumber': kartNumber, 'pilotId': pilotId, 'pilotName': pilotName, 'ssid': ssid, 'sentKey': sentKey, 'assetId': assetId, 'setup': setup?.toJson(), 'error': error, 'blocked': blocked};
 }
 
 // ------------------------------------------------------------------ risposte del portale
 
 class SessionRow {
-  const SessionRow({required this.id, required this.track, required this.best, required this.at, required this.driver, required this.condition, required this.hasSetup});
+  const SessionRow({required this.id, required this.track, required this.best, required this.at, required this.driver, required this.condition, required this.hasSetup, this.kart = ''});
   final int id, best;
-  final String track, at, driver, condition;
+  final String track, at, driver, condition, kart;
   final bool hasSetup;
-  factory SessionRow.fromJson(Map<String, dynamic> j) => SessionRow(id: _i(j['id']), track: _s(j['track']), best: _i(j['best']), at: _s(j['at']), driver: _s(j['driver']), condition: _s(j['condition']), hasSetup: j['setup'] == true);
+  factory SessionRow.fromJson(Map<String, dynamic> j) => SessionRow(id: _i(j['id']), track: _s(j['track']), best: _i(j['best']), at: _s(j['at']), driver: _s(j['driver']), condition: _s(j['condition']), hasSetup: j['setup'] == true, kart: _s(j['kart']));
 }
 
 class Advice {
@@ -171,7 +186,7 @@ class LapRow {
 
 class SessionDetail {
   SessionDetail(Map<String, dynamic> j)
-      : id = _i(j['id']), track = _s(j['track']), driver = _s(j['driver']), at = _s(j['at']), notice = _s(j['notice']), ok = j['ok'] == true, reason = _s(j['reason']),
+      : id = _i(j['id']), track = _s(j['track']), driver = _s(j['driver']), driverId = _i(j['driver_id']), kart = _s(j['kart']), kartId = _i(j['kart_id']), at = _s(j['at']), notice = _s(j['notice']), ok = j['ok'] == true, reason = _s(j['reason']),
         best = _i(j['best']), bestLap = _i(j['best_lap']), consistency = _i(j['consistency']), used = _i(j['used']), ideal = _d(j['ideal']), gain = _d(j['gain']), pace = _s(j['pace']), feel = _s(j['feel']),
         feels = [for (final f in _maps(j['feels'])) (key: _s(f['key']), label: _s(f['label']))],
         laps = [for (final l in _maps(j['laps'])) LapRow(_i(l['n']), _i(l['ms']), _s(l['type']))],
@@ -194,8 +209,8 @@ class SessionDetail {
   }
   static String _ms(int ms) => '${ms ~/ 60000 > 0 ? '${ms ~/ 60000}:' : ''}${((ms % 60000) / 1000).toStringAsFixed(3).padLeft(ms >= 60000 ? 6 : 0, '0')}';
 
-  final int id, best, bestLap, consistency, used;
-  final String track, driver, at, notice, reason, pace, feel;
+  final int id, best, bestLap, consistency, used, driverId, kartId;
+  final String track, driver, kart, at, notice, reason, pace, feel;
   final bool ok;
   final double? ideal, gain;
   final List<({String key, String label})> feels;

@@ -16,6 +16,8 @@ class FakePhone {
   final String dir;
   bool online = true;
   int uploadCode = 201;
+  int active = 3; // kart in uso di Anna
+  final moves = <String>[];
   final uploads = <Map<Object?, Object?>>[];
   final detail = File('test/turno.json').readAsStringSync();
 
@@ -33,7 +35,8 @@ class FakePhone {
       case 'http':
         if (!online) throw PlatformException(code: 'io', message: 'assente');
         final a = c.arguments as Map, u = a['url'] as String;
-        if (u.contains('a=me')) return {'code': 200, 'body': jsonEncode({'status': 'ok', 'kind': 'team', 'name': 'Scuderia Prova', 'pilots': [{'id': 7, 'name': 'Anna', 'email': 'a@x.it'}, {'id': 6, 'name': 'Bruno', 'email': 'b@x.it'}]})};
+        if (u.contains('a=me')) return {'code': 200, 'body': jsonEncode({'status': 'ok', 'kind': 'team', 'name': 'Scuderia Prova', 'fleet': [{'id': 3, 'name': 'Telaio 1 OK-N', 'number': 11}, {'id': 4, 'name': 'Telaio 2 OK-N', 'number': 22}],
+          'pilots': [{'id': 7, 'name': 'Anna', 'email': 'a@x.it', 'karts': [3, 4], 'kart': active}, {'id': 6, 'name': 'Bruno', 'email': 'b@x.it'}]})};
         if (u.contains('a=sessions')) return {'code': 200, 'body': jsonEncode({'status': 'ok', 'more': false, 'sessions': [{'id': 98, 'track': 'Franciacorta Karting Track', 'best': 48725, 'at': '2026-11-07 15:13:56', 'driver_id': 7, 'driver': 'Anna', 'condition': 'Asciutto', 'setup': true}]})};
         if (u.contains('a=session')) return {'code': 200, 'body': detail};
         if (u.contains('upload_batch')) {
@@ -102,6 +105,11 @@ void main() {
     await shot('analisi');
     app.busy = false; app.busyKart = ''; app.message = '';
     app.native.onProgress!('down', 0, 1);
+    await t.tap(find.text('Cambia').first);
+    await t.pump();
+    await shot('scelta_kart');
+    await t.tapAt(const Offset(200, 40));
+    await t.pump(); await t.pump(const Duration(milliseconds: 500));
     for (final tab in ['Assetto', 'Turni', 'Portale']) {
       await t.tap(find.text(tab).last);
       await shot(tab.toLowerCase());

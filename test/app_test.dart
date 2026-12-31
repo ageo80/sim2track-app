@@ -17,6 +17,8 @@ class FakePhone {
   final String dir;
   bool online = true;
   int uploadCode = 201;
+  int active = 3; // kart in uso di Anna
+  final moves = <String>[];
   final uploads = <Map<Object?, Object?>>[];
   final detail = File('test/turno.json').readAsStringSync();
 
@@ -34,7 +36,9 @@ class FakePhone {
       case 'http':
         if (!online) throw PlatformException(code: 'io', message: 'assente');
         final a = c.arguments as Map, u = a['url'] as String;
-        if (u.contains('a=me')) return {'code': 200, 'body': jsonEncode({'status': 'ok', 'kind': 'team', 'name': 'Scuderia Prova', 'pilots': [{'id': 7, 'name': 'Anna', 'email': 'a@x.it'}, {'id': 6, 'name': 'Bruno', 'email': 'b@x.it'}]})};
+        if (u.contains('a=me')) return {'code': 200, 'body': jsonEncode({'status': 'ok', 'kind': 'team', 'name': 'Scuderia Prova', 'fleet': [{'id': 3, 'name': 'Telaio 1 OK-N', 'number': 11}, {'id': 4, 'name': 'Telaio 2 OK-N', 'number': 22}],
+          'pilots': [{'id': 7, 'name': 'Anna', 'email': 'a@x.it', 'karts': [3, 4], 'kart': active}, {'id': 6, 'name': 'Bruno', 'email': 'b@x.it'}]})};
+        if (u.contains('a=kart')) { moves.add(a['body'] as String); return {'code': 200, 'body': '{"status":"ok"}'}; }
         if (u.contains('a=sessions')) return {'code': 200, 'body': jsonEncode({'status': 'ok', 'more': false, 'sessions': [{'id': 98, 'track': 'Franciacorta Karting Track', 'best': 48725, 'at': '2026-11-07 15:13:56', 'driver_id': 7, 'driver': 'Anna', 'condition': 'Asciutto', 'setup': true}]})};
         if (u.contains('a=session')) return {'code': 200, 'body': detail};
         if (u.contains('upload_batch')) {
@@ -82,6 +86,7 @@ void main() {
     expect(phone.uploads, hasLength(1));
     expect(phone.uploads.first['X-DRIVER-ID'], '7');
     expect(phone.uploads.first['X-GEAR-RATIO'], '11/82');
+    expect(phone.uploads.first['X-FLEET-ASSET'], '3'); // il kart in uso del pilota
     expect(app.queue, isEmpty);
     expect(app.karts.first.result, 'Franciacorta, 48.725');
     app.mode = SyncMode.fresh; // resta solo il turno più vecchio, senza la scheda di oggi
@@ -183,6 +188,46 @@ void main() {
     await t.runAsync(app.signOut);
     await t.pump();
     expect(calls, contains('portalForget'));
+  });
+
+  test('ogni turno va al kart scelto e i turni in attesa non si spostano', () async {
+    await ready();
+    final k = app.karts.first;
+    expect(app.assetFor(k), 3);
+    phone.online = false;
+    await app.sync([k]);
+    expect(app.queue.single.assetId, 3);
+    phone.online = true;
+    await app.pickAsset(k, 4);
+    expect(k.number, 22);
+    expect(phone.moves.single, contains('"asset":4'));
+    await app.flushQueue();
+    expect(phone.uploads.last['X-FLEET-ASSET'], '3');
+    k.assetId = 0;
+    expect(app.assetFor(k), 0);
+    final other = Kart(id: 'x', pilotId: 6);
+    expect(app.needsAsset(other), isFalse); // senza flotta non si chiede nulla
+    expect(app.assetFor(other), isNull);
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
+  testWidgets('senza un kart in uso l’app lo chiede prima di scaricare', (t) async {
+    phone.active = 0;
+    await t.runAsync(ready);
+    await t.pumpWidget(const Sim2TrackApp());
+    expect(find.text('Scegli il kart della flotta'), findsOneWidget);
+    await t.tap(find.text('Scarica e invia'));
+    await t.pump(); await t.pump(const Duration(milliseconds: 500));
+    expect(find.text('Quale kart usa Anna?'), findsOneWidget);
+    await t.runAsync(() async {
+      await t.tap(find.text('Telaio 2 OK-N'));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await t.pump(); await t.pump(const Duration(milliseconds: 500));
+    for (var i = 0; i < 20 && phone.uploads.isEmpty; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(phone.uploads.first['X-FLEET-ASSET'], '4');
   });
 
   test('confronto delle versioni', () {

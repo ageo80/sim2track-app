@@ -49,6 +49,17 @@ class _SessionPageState extends State<SessionPage> {
     }
   }
 
+  Future<void> _moveKart(SessionDetail d) async {
+    final id = await askFleetKart(context, d.driverId, title: 'Con quale kart è stato fatto?', selected: d.kartId);
+    if (id == null || id == d.kartId) return;
+    try {
+      await app.moveSession(widget.id, id);
+      await _load();
+    } on AppError catch (e) {
+      if (mounted) toast(context, e.message);
+    }
+  }
+
   List<LapLine> _others(SessionDetail d) => [for (final l in d.trace?.laps ?? const <LapLine>[]) if (l.n != d.bestLap) l];
 
   LapLine? _other(SessionDetail d) {
@@ -74,6 +85,19 @@ class _SessionPageState extends State<SessionPage> {
           ? (_error.isEmpty ? const Center(child: CircularProgressIndicator()) : Padding(padding: const EdgeInsets.all(16), child: Notice(_error, title: 'Analisi non disponibile', action: 'Riprova', onAction: _load)))
           : ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
               Text('${d.driver}, ${dateTimeIt(d.at)}', style: muted),
+              if (app.fleetFor(d.driverId).isNotEmpty)
+                InkWell(
+                  onTap: () => _moveKart(d),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Row(children: [
+                      const Icon(Icons.garage_outlined, size: 20, color: S2T.muted),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(d.kart.isEmpty ? 'Kart da scegliere' : d.kart, style: TextStyle(fontSize: 16, color: d.kart.isEmpty ? S2T.warn : S2T.text))),
+                      const Text('Cambia', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: S2T.primary)),
+                    ]),
+                  ),
+                ),
               const SizedBox(height: 14),
               if (d.notice.isNotEmpty) Section(child: Text(d.notice)),
               _times(d),

@@ -16,7 +16,7 @@ enum SyncMode {
   final String label;
 }
 
-const appVersion = '1.2.0';
+const appVersion = '1.3.0';
 
 /// Fasi dello scarico, nell'ordine in cui avvengono.
 enum JobPhase { connect, choose, download, upload, analyze }
@@ -35,6 +35,7 @@ class AppState extends ChangeNotifier {
   String dir = '', code = '', kind = '', ownerName = '';
   List<Pilot> pilots = [];
   List<Kart> karts = [];
+  List<FleetKart> fleet = [];
   List<QueueItem> queue = [];
   final Set<String> sent = {};
   SyncMode mode = SyncMode.last;
@@ -54,7 +55,19 @@ class AppState extends ChangeNotifier {
   int tab = 0;
   String? portalPath; // pagina del portale da aprire
 
-  void showTab(int i) { tab = i; notifyListeners(); }
+  void showTab(int i) {
+    if (tab == portalTab && i != tab && signedIn) unawaited(refreshFleet()); // sul portale il kart in uso può essere cambiato
+    tab = i;
+    notifyListeners();
+  }
+
+  Future<void> refreshFleet() async {
+    try {
+      final j = await api('a=me');
+      if (j['name'] == ownerName) { _readFleet(j); await save(); }
+    } on AppError { /* resta l'elenco che c'è */ }
+  }
+
   void showPortal(String path) { portalPath = path; showTab(portalTab); }
 
   /// Chiede quali turni scaricare. La imposta la schermata Box.
@@ -79,9 +92,51 @@ class AppState extends ChangeNotifier {
     if (!signedIn) return;
     if (queue.any((q) => !q.blocked)) unawaited(flushQueue());
     try {
-      _checkVersion((await api('a=me'))['app']);
+      final j = await api('a=me');
+      _checkVersion(j['app']);
+      if (j['name'] == ownerName) { _readFleet(j); await save(); }
       notifyListeners();
     } on AppError { /* senza rete si controlla la prossima volta */ }
+  }
+
+  // ---------------------------------------------------------------- mezzi della flotta
+
+  void _readFleet(Map<String, dynamic> j) {
+    pilots = _list(j['pilots'], Pilot.fromJson);
+    fleet = _list(j['fleet'], FleetKart.fromJson);
+  }
+
+  Pilot? _pilot(int id) { for (final p in pilots) { if (p.id == id) return p; } return null; }
+  List<FleetKart> fleetFor(int pilotId) { final ids = _pilot(pilotId)?.karts ?? const <int>[]; return [for (final f in fleet) if (ids.contains(f.id)) f]; }
+  FleetKart? fleetKart(int id) { for (final f in fleet) { if (f.id == id) return f; } return null; }
+
+  /// Mezzo a cui andranno i turni: la scelta fatta qui, altrimenti quello in uso del pilota.
+  /// null = da scegliere, 0 = nessuno per scelta.
+  int? assetFor(Kart k) {
+    final own = fleetFor(k.pilotId);
+    if (own.isEmpty) return null;
+    if (k.assetId == 0 || own.any((f) => f.id == k.assetId)) return k.assetId;
+    final d = _pilot(k.pilotId)?.kart ?? 0;
+    return own.any((f) => f.id == d) ? d : null;
+  }
+  bool needsAsset(Kart k) => fleetFor(k.pilotId).isNotEmpty && assetFor(k) == null;
+
+  /// Sceglie il mezzo e lo tiene come predefinito del pilota anche sul portale.
+  Future<void> pickAsset(Kart k, int id) async {
+    k.assetId = id;
+    final n = fleetKart(id)?.number ?? 0;
+    if (n > 0) k.number = n;
+    await save();
+    if (id <= 0) return;
+    try {
+      await api('a=kart', post: {'driver': k.pilotId, 'asset': id});
+    } on AppError { /* senza rete vale comunque su questo telefono */ }
+  }
+
+  Future<void> moveSession(int session, int asset) async {
+    await api('a=kart', post: {'session': session, 'asset': asset});
+    uploads++; // l'elenco dei turni si aggiorna
+    notifyListeners();
   }
 
   void _checkVersion(Object? a) {
@@ -104,7 +159,7 @@ class AppState extends ChangeNotifier {
 
   void _read(Map<String, dynamic> j) {
     code = j['code'] as String? ?? ''; kind = j['kind'] as String? ?? ''; ownerName = j['owner'] as String? ?? '';
-    pilots = _list(j['pilots'], Pilot.fromJson); karts = _list(j['karts'], Kart.fromJson); queue = _list(j['queue'], QueueItem.fromJson);
+    pilots = _list(j['pilots'], Pilot.fromJson); karts = _list(j['karts'], Kart.fromJson); fleet = _list(j['fleet'], FleetKart.fromJson); queue = _list(j['queue'], QueueItem.fromJson);
     sent.addAll([for (final s in j['sent'] as List? ?? const []) s as String]);
     mode = SyncMode.values.firstWhere((m) => m.name == j['mode'], orElse: () => SyncMode.last);
     sendSetup = j['sendSetup'] != false;
@@ -117,7 +172,7 @@ class AppState extends ChangeNotifier {
     final keep = sent.length > 3000 ? sent.skip(sent.length - 3000) : sent;
     final text = jsonEncode({
       'code': code, 'kind': kind, 'owner': ownerName, 'mode': mode.name, 'sendSetup': sendSetup, 'sent': keep.toList(),
-      'pilots': [for (final p in pilots) p.toJson()], 'karts': [for (final k in karts) k.toJson()], 'queue': [for (final q in queue) q.toJson()],
+      'pilots': [for (final p in pilots) p.toJson()], 'karts': [for (final k in karts) k.toJson()], 'fleet': [for (final f in fleet) f.toJson()], 'queue': [for (final q in queue) q.toJson()],
     });
     return _writing = _writing.then((_) async {
       try {
@@ -160,7 +215,7 @@ class AppState extends ChangeNotifier {
     final j = await api('a=me', withCode: newCode.trim());
     final other = ownerName.isNotEmpty && (j['name'] != ownerName || j['kind'] != kind);
     code = newCode.trim(); kind = j['kind'] as String; ownerName = j['name'] as String;
-    pilots = _list(j['pilots'], Pilot.fromJson);
+    _readFleet(j);
     if (other) karts.removeWhere((k) => !pilots.any((p) => p.id == k.pilotId));
     if (karts.isEmpty) karts = [for (final (i, p) in pilots.indexed) Kart(id: 'k${p.id}', number: i + 1, pilotId: p.id, pilotName: p.name)];
     for (final q in queue) { q.blocked = false; }
@@ -269,7 +324,7 @@ class AppState extends ChangeNotifier {
         await native.download(s, path);
         // la scheda descrive il kart com'è adesso: vale per l'ultimo turno, non per quelli vecchi
         final setup = sendSetup && k.setup.confirmed && s.name == all.first.name ? k.setup.copy() : null;
-        queue.add(QueueItem(path: path, name: s.name, recorded: s.recorded, kartId: k.id, kartNumber: k.number, pilotId: k.pilotId, pilotName: k.pilotName, ssid: k.ssid, sentKey: s.key(k.ssid), setup: setup));
+        queue.add(QueueItem(path: path, name: s.name, recorded: s.recorded, kartId: k.id, kartNumber: k.number, pilotId: k.pilotId, pilotName: k.pilotName, ssid: k.ssid, sentKey: s.key(k.ssid), assetId: assetFor(k), setup: setup));
         n++;
         await save();
       }
@@ -334,7 +389,7 @@ class AppState extends ChangeNotifier {
       try {
         return await native.http('POST', '$base/api/telemetry_upload_batch.php', {
           'Content-Type': 'application/octet-stream', 'X-API-KEY': code, 'X-DRIVER-ID': '${q.pilotId}', 'X-KART-ID': '${q.kartNumber}',
-          'X-AIM-SERIAL': q.ssid, 'X-ORIGINAL-NAME': q.name, 'X-RECORDED-AT': q.recorded, 'X-UPLOAD-SETUP': q.setup == null ? '0' : '1', ...?q.setup?.headers(),
+          'X-AIM-SERIAL': q.ssid, 'X-ORIGINAL-NAME': q.name, 'X-RECORDED-AT': q.recorded, 'X-UPLOAD-SETUP': q.setup == null ? '0' : '1', if (q.assetId != null) 'X-FLEET-ASSET': '${q.assetId}', ...?q.setup?.headers(),
         }, file: q.path);
       } on AppError {
         if (i >= 2 || _cancel) rethrow;
@@ -350,14 +405,14 @@ class AppState extends ChangeNotifier {
   }
 
   /// File scelto dal telefono: .xrz, .hrz, .xrk oppure CSV di RaceStudio.
-  Future<bool> importFile(Pilot p) async {
+  Future<bool> importFile(Pilot p, {int? assetId}) async {
     final f = await native.pickFile();
     if (f == null) return false;
     if (!RegExp(r'\.(xrz|hrz|xrk|csv)$', caseSensitive: false).hasMatch(f.name)) {
       try { await File(f.path).delete(); } on FileSystemException { /* copia temporanea */ }
       throw const AppError('Formato non supportato. Servono file .xrz, .hrz, .xrk oppure CSV di RaceStudio.');
     }
-    queue.add(QueueItem(path: f.path, name: f.name, recorded: '', kartId: '', kartNumber: 1, pilotId: p.id, pilotName: p.name, ssid: '', sentKey: 'file|${f.name}|${f.size}'));
+    queue.add(QueueItem(path: f.path, name: f.name, recorded: '', kartId: '', kartNumber: 1, pilotId: p.id, pilotName: p.name, ssid: '', sentKey: 'file|${f.name}|${f.size}', assetId: assetId));
     await save();
     final before = uploads;
     await flushQueue();

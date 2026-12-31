@@ -48,9 +48,14 @@ class _SessionsPageState extends State<SessionsPage> {
     if (app.pilots.length > 1) {
       p = await showDialog<Pilot>(context: context, builder: (c) => SimpleDialog(title: const Text('Di chi è il turno?', style: h2), children: [for (final x in app.pilots) SimpleDialogOption(padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14), onPressed: () => Navigator.pop(c, x), child: Text(x.name, style: const TextStyle(fontSize: 17)))]));
     }
-    if (p == null) return;
+    if (p == null || !mounted) return;
+    int? asset;
+    if (app.fleetFor(p.id).isNotEmpty) {
+      asset = await askFleetKart(context, p.id, title: 'Con quale kart?', selected: p.kart);
+      if (asset == null) return;
+    }
     try {
-      final ok = await app.importFile(p);
+      final ok = await app.importFile(p, assetId: asset);
       if (ok && mounted) toast(context, app.message);
     } on AppError catch (e) {
       if (mounted) toast(context, e.message);
@@ -85,7 +90,7 @@ class _SessionsPageState extends State<SessionsPage> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(r.track, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
-                Text('${dateTimeIt(r.at)}${app.isTeam ? ', ${r.driver}' : ''}${r.condition.isEmpty || r.condition == 'Asciutto' ? '' : ', ${r.condition.toLowerCase()}'}', style: muted),
+                Text('${dateTimeIt(r.at)}${app.isTeam ? ', ${r.driver}' : ''}${r.condition.isEmpty || r.condition == 'Asciutto' ? '' : ', ${r.condition.toLowerCase()}'}${r.kart.isEmpty ? '' : '\n${r.kart}'}', style: muted),
               ]),
             ),
             const SizedBox(width: 12),

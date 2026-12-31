@@ -25,6 +25,23 @@ class _BoxPageState extends State<BoxPage> {
     return await showModalBottomSheet<List<AimSession>>(context: context, isScrollControlled: true, backgroundColor: S2T.surface, builder: (_) => _SessionPicker(kart: k, all: all));
   }
 
+  /// Prima di scaricare ogni kart deve sapere a quale mezzo della flotta appartiene.
+  Future<void> _sync(List<Kart> list, {bool current = false}) async {
+    for (final k in list) {
+      if (!app.needsAsset(k)) continue;
+      final id = await askFleetKart(context, k.pilotId, title: 'Quale kart usa ${k.pilotName}?');
+      if (id == null || !mounted) return;
+      await app.pickAsset(k, id);
+      if (!mounted) return;
+    }
+    await app.sync(list, current: current);
+  }
+
+  Future<void> _asset(Kart k) async {
+    final id = await askFleetKart(context, k.pilotId, title: 'Quale kart usa ${k.pilotName}?', selected: app.assetFor(k));
+    if (id != null) await app.pickAsset(k, id);
+  }
+
   void _open(Kart k) => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => KartPage(kart: k)));
 
   @override
@@ -48,7 +65,7 @@ class _BoxPageState extends State<BoxPage> {
                   ),
                 if (app.busy || app.message.isNotEmpty) JobPanel(),
                 if (app.queue.isNotEmpty && !app.busy) _QueuePanel(),
-                for (final k in app.karts) _KartTile(kart: k, onOpen: () => _open(k)),
+                for (final k in app.karts) _KartTile(kart: k, onOpen: () => _open(k), onAsset: () => _asset(k), onSync: (c) => _sync([k], current: c)),
                 if (app.karts.isEmpty) const Notice('Aggiungi un kart e associa il suo MyChron.', title: 'Nessun kart'),
                 Align(alignment: Alignment.centerLeft, child: TextButton.icon(onPressed: app.busy ? null : app.addKart, icon: const Icon(Icons.add), label: const Text('Aggiungi un kart'))),
               ]),
@@ -56,7 +73,7 @@ class _BoxPageState extends State<BoxPage> {
             if (app.busy)
               _Bottom(child: OutlinedButton(onPressed: app.cancel, child: const Text('Interrompi')))
             else if (ready.length > 1)
-              _Bottom(child: FilledButton(onPressed: () => app.sync(ready), child: Text('Scarica tutti i ${ready.length} kart'))),
+              _Bottom(child: FilledButton(onPressed: () => _sync(ready), child: Text('Scarica tutti i ${ready.length} kart'))),
           ]);
         },
       );
@@ -139,9 +156,10 @@ class _QueuePanel extends StatelessWidget {
 }
 
 class _KartTile extends StatelessWidget {
-  const _KartTile({required this.kart, required this.onOpen});
+  const _KartTile({required this.kart, required this.onOpen, required this.onAsset, required this.onSync});
   final Kart kart;
-  final VoidCallback onOpen;
+  final VoidCallback onOpen, onAsset;
+  final void Function(bool current) onSync;
   @override
   Widget build(BuildContext context) {
     final k = kart, active = app.busyKart == k.id;
@@ -167,7 +185,7 @@ class _KartTile extends StatelessWidget {
               ),
               PopupMenuButton<String>(
                 tooltip: 'Altre azioni', enabled: !app.busy,
-                onSelected: (v) { if (v == 'edit') { onOpen(); } else { app.sync([k], current: true); } },
+                onSelected: (v) { if (v == 'edit') { onOpen(); } else { onSync(true); } },
                 itemBuilder: (_) => [
                   const PopupMenuItem(value: 'edit', child: Text('Modifica kart')),
                   if (k.ready) const PopupMenuItem(value: 'current', child: Text('Usa il Wi-Fi già collegato')),
@@ -176,6 +194,19 @@ class _KartTile extends StatelessWidget {
             ]),
           ),
         ),
+        if (app.fleetFor(k.pilotId).isNotEmpty)
+          InkWell(
+            onTap: app.busy ? null : onAsset,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+              child: Row(children: [
+                const Icon(Icons.garage_outlined, size: 22, color: S2T.muted),
+                const SizedBox(width: 10),
+                Expanded(child: Text(switch (app.assetFor(k)) { null => 'Scegli il kart della flotta', 0 => 'Nessun kart della flotta', final id => app.fleetKart(id)?.label ?? '' }, style: TextStyle(fontSize: 16, color: app.needsAsset(k) ? S2T.warn : S2T.text))),
+                const Text('Cambia', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: S2T.primary)),
+              ]),
+            ),
+          ),
         if (k.result.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -190,7 +221,7 @@ class _KartTile extends StatelessWidget {
           child: SizedBox(
             width: double.infinity,
             child: k.ready
-                ? FilledButton.icon(onPressed: app.busy ? null : () => app.sync([k]), icon: const Icon(Icons.download), label: const Text('Scarica e invia'))
+                ? FilledButton.icon(onPressed: app.busy ? null : () => onSync(false), icon: const Icon(Icons.download), label: const Text('Scarica e invia'))
                 : OutlinedButton(onPressed: app.busy ? null : onOpen, child: const Text('Completa la configurazione')),
           ),
         ),
